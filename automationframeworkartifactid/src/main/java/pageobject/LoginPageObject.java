@@ -7,11 +7,9 @@ import org.openqa.selenium.support.PageFactory;
 import reusablecomponents.AbstractComponents;
 
 public class LoginPageObject extends AbstractComponents {
-  
-	WebDriver driver;	
+WebDriver driver;	
 	
-public LoginPageObject(WebDriver driver) 
-{
+public LoginPageObject(WebDriver driver) {
 	super(driver);
 	this.driver = driver;
 	PageFactory.initElements(driver, this);
@@ -31,11 +29,8 @@ public LoginPageObject(WebDriver driver)
 	public void enterUnandPw(String un, String pw) 
 	{
 		email.sendKeys(un);
-	
-		pass.sendKeys(pw);
-		
+	    pass.sendKeys(pw);
 		lgbtn.click();
 	}
-	
 }
 

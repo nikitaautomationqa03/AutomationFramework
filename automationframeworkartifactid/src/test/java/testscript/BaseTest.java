@@ -1,18 +1,27 @@
 package testscript;
 
-import pageobject.LoginPageObject;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
+import java.io.IOException;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+import utility.ScreenShotUtility;
 
-public class BaseTest {
-
-	public static void main(String[] args) {
-    WebDriver driver = new ChromeDriver();
-
-    LoginPageObject lpo = new LoginPageObject(driver);
-    lpo.openLoginPage();
-    lpo.enterUnandPw("user@gmail.com","Admin@123");
-
+public class BaseTest extends ReusableTestComponent {
+	@Test(dataProvider="getExcelData")
+	public void tc01(String username , String password) throws IOException 
+	{
+		
+	launchAndLogin(username,password);
+	ScreenShotUtility su = new ScreenShotUtility(driver);	
+	su.takeScreenShot(driver);
 	}
 
+        @DataProvider
+		public Object[][] getExcelData() throws IOException 
+		{
+		String filepath = "C:\\Users\\HP\\OneDrive\\Desktop\\automate\\mycsv.xlsx";
+		String sheetname = "mysheet";	
+	    return ExcelUtility.readExcelData(filepath, sheetname);
+			
+} 
+       
 }
